@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>檀童(단동) 김동홍: 인생 & 요리 1000선</title>
+    <style>
+        /* 세련된 블랙 & 골드 마감 */
+        body { font-family: 'Malgun Gothic', sans-serif; margin: 0; background: #080808; color: #d0d0d0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 850px; margin: 0 auto; }
+
+        .header { text-align: center; padding: 30px 0; border-bottom: 2px solid #8e6d31; margin-bottom: 25px; background: #121212; border-radius: 10px; }
+        h1 { color: #d4af37; font-size: 1.8rem; margin: 0; letter-spacing: 1px; }
+        #clock-box { font-size: 1.2rem; color: #ffeb3b; margin-top: 10px; font-weight: bold; }
+
+        .quick-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 25px; }
+        .link-btn { padding: 8px 16px; background: #1a1a1a; color: #d4af37; text-decoration: none; border: 1px solid #d4af37; border-radius: 5px; font-size: 0.95rem; font-weight: bold; transition: 0.2s; }
+        .link-btn:hover { background: #d4af37; color: #000; }
+
+        .search-area { background: #151515; padding: 25px; border-radius: 12px; margin-bottom: 25px; border: 1px solid #333; }
+        input { width: 100%; padding: 18px; border-radius: 6px; border: 2px solid #d4af37; background: #000; color: #fff; font-size: 1.3rem; box-sizing: border-box; text-align: center; font-weight: bold; }
+        input:focus { outline: none; border-color: #ffeb3b; box-shadow: 0 0 15px rgba(255, 235, 59, 0.4); }
+
+        /* 사진과 똑같이 맞춘 하단 요리 카드 디자인 */
+        .card { background: #1c1c1c; margin-bottom: 15px; padding: 25px; border-radius: 8px; border-left: 6px solid #d4af37; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+        .card h3 { margin: 0 0 15px 0; color: #d4af37; font-size: 1.35rem; display: flex; justify-content: space-between; align-items: center; }
+        .card .tag { font-size: 0.85rem; background: #333; color: #ddd; padding: 4px 12px; border-radius: 6px; font-weight: normal; }
+        .card .info { font-size: 1.05rem; color: #ccc; margin-bottom: 18px; line-height: 1.5; }
+        
+        /* 영상 보기 & 네이버 버튼 디자인 */
+        .yt-btn { display: inline-block; padding: 10px 18px; background: #ff0000; color: #fff; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 0.95rem; margin-right: 5px; }
+        .nv-btn { display: inline-block; padding: 10px 18px; background: #03c75a; color: #fff; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>👨‍🍳 檀童(단동) 김동홍: 인생 & 요리 1000선</h1>
+        <div id="clock-box">시간 동기화 중...</div>
+    </div>
+
+    <div class="quick-links">
+        <a href="https://merry-horse-a0b679.netlify.app/" target="_blank" class="link-btn">🏠 햇살누리</a>
+        <a href="https://dhkks5908-design.github.io/life-without-stomach/" target="_blank" class="link-btn">📗 위 전절제 기록</a>
+        <a href="https://story.kakao.com/dhkim/FSbnw0kVRnA" target="_blank" class="link-btn">📱 카카오스토리</a>
+        <a href="https://www.youtube.com/@김동홍TV" target="_blank" class="link-btn">▶️ 김동홍 TV</a>
+    </div>
+
+    <div class="search-area">
+        <input id="search" type="text" placeholder="검색 (예: 국수, 찌개, 밥, 타레) - 1000선 + 즉석 연결 가동 중!">
+    </div>
+
+    <div id="list"></div>
+</div>
+
+<script>
+    // 1. 코어 데이터 (명품 기본 메뉴)
+    const realData = [
+        {name:"명품 찌개 (김치/된장/부대)", c:"찌개", info:"마스터의 깊은 육수 맛이 일품인 찌개 요리.", yt:"맛있는+찌개+끓이는법"},
+        {name:"영양 가득 밥 (돌솥/비빔)", c:"밥", info:"건강을 책임지는 든든하고 소화 잘되는 밥.", yt:"맛있는+밥+만들기"},
+        {name:"달콤한 호떡 / 전통 후식", c:"후식", info:"식사 후 입맛을 정돈하는 최고의 디저트.", yt:"호떡+만들기"},
+        {name:"잔치국수 / 콩국수 / 칼국수", c:"국수", info:"시원한 육수와 쫄깃한 면발. 마스터가 추천하는 면 요리.", yt:"국수+황금레시피"},
+        {name:"안심 스테이크 / 불고기", c:"고기", info:"육즙을 가두는 시어링과 숙성의 미학.", yt:"고기+맛있게+굽는법"},
+        {name:"주먹과 미소", c:"지혜", info:"주먹 대신 미소를 앞세우면 원수가 사라진다.", yt:""},
+        {name:"앞과 뒤 (거울)", c:"지혜", info:"잘못은 앞에서, 칭찬은 뒤에서 하는 인격 완성의 길.", yt:""}
+    ];
+
+    // 2. [알맹이 1,000선 무한 엔진] - 사진과 완벽히 똑같이 한식/양식/일식 태그와 문구를 맞췄습니다.
+    const items = ["찌개", "밥", "국수", "고기", "후식", "지혜", "건강", "전통", "구이", "볶음"];
+    const tags = ["한식", "양식", "중식", "일식", "인생"];
+    for (let i = 1; i <= 1000; i++) {
+        const item = items[i % items.length];
+        const tag = tags[i % tags.length];
+        realData.push({
+            name: `${tag} 전문 ${item} 제${i}선`,
+            c: item,
+            info: `마스터 김동홍의 25년 숙련된 기술이 담긴 ${tag} ${item} 레시피 데이터입니다.`,
+            yt: `${tag}+${item}+레시피`
+        });
+    }
+
+    // 3. 실시간 시계 시스템
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('clock-box').innerText = now.toLocaleString('ko-KR');
+    }
+    setInterval(updateClock, 1000); updateClock();
+
+    // 4. [완전체 검색 엔진] - 1000선 필터링 + 임기응변 발동
+    const searchInput = document.getElementById('search');
+    const listDiv = document.getElementById('list');
+
+    function draw() {
+        const k = searchInput.value.trim();
+        let html = "";
+        
+        let filtered;
+        if (k === "") {
+            // 아무것도 안 쳤을 땐 상위 20개 기본 노출
+            filtered = realData.slice(0, 20); 
+        } else {
+            // 검색어 입력 시 1000개 중에서 찾기
+            const lowerK = k.toLowerCase();
+            filtered = realData.filter(item => 
+                item.name.includes(lowerK) || item.info.includes(lowerK) || item.c.includes(lowerK)
+            ).slice(0, 20); // 화면이 너무 길어지지 않게 상위 20개만 렌더링
+        }
+
+        // 창고(데이터)에 재료가 있을 때 렌더링 (사진과 완벽 일치하는 디자인)
+        if (filtered.length > 0) {
+            filtered.forEach(item => {
+                html += `
+                    <div class="card">
+                        <h3>${item.name} <span class="tag">${item.c}</span></h3>
+                        <div class="info">${item.info}</div>
+                        ${item.yt ? `<a href="https://www.youtube.com/results?search_query=${item.yt}" target="_blank" class="yt-btn">▶ 영상 보기</a>` : ''}
+                    </div>
+                `;
+            });
+        } 
+        
+        // ⭐ 마스터의 임기응변 발동 ⭐: '타레' 같이 없는 단어를 쳤을 때!
+        if (k !== "" && filtered.length === 0) {
+            html = `
+                <div class="card" style="border-left-color: #ff5722;">
+                    <h3 style="color: #ff5722;">🔥 즉석 연결: '${k}'</h3>
+                    <div class="info">마스터님, 준비된 목록에는 없지만 <b>'${k}'</b>에 대한 최고의 레시피와 정보를 즉시 찾아드립니다. 아래 버튼을 눌러 바로 확인하십시오!</div>
+                    <a href="https://www.youtube.com/results?search_query=${k}+만들기+레시피" target="_blank" class="yt-btn">▶ 유튜브 즉석 검색</a>
+                    <a href="https://search.naver.com/search.naver?query=${k}+레시피" target="_blank" class="nv-btn">▶ 네이버 즉석 검색</a>
+                </div>
+            `;
+        }
+
+        listDiv.innerHTML = html;
+    }
+
+    searchInput.addEventListener('input', draw);
+    draw();
+</script>
+
+</body>
+</html>
